@@ -34,6 +34,7 @@ async def main():
     ap.add_argument("--k", type=int, default=3)
     ap.add_argument("--triage_n", type=int, default=120)
     ap.add_argument("--skip_qa", action="store_true")
+    ap.add_argument("--skip_triage", action="store_true")
     ap.add_argument("--no_rule_tool", action="store_true", help="ablation: agent gets only raw trace + kNN tools")
     ap.add_argument("--tag", default="")
     a = ap.parse_args()
@@ -52,9 +53,11 @@ async def main():
                                  pass1=ok[0], passk=all(ok[1:]), sampled_correct=sum(ok[1:]),
                                  tool_calls=len(runs[0].steps), seconds=runs[0].seconds))
                 print(json.dumps({k: rows[-1][k] for k in ("qid", "pass1", "passk", "greedy_answer")})[:300], flush=True)
-            qa = pd.DataFrame(rows); qa.to_csv(out / "qa.csv", index=False)
+            qa = pd.DataFrame(rows); qa.to_csv(out / f"qa{a.tag}.csv", index=False)
             print(f"QA: pass@1 {qa.pass1.mean():.3f}  pass^{a.k} {qa.passk.mean():.3f}  n={len(qa)}", flush=True)
 
+        if a.skip_triage:
+            return
         items = triage_items(s)
         fails = [i for i in items if i["outcome"] != "success"]
         succ = [i for i in items if i["outcome"] == "success"]

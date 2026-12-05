@@ -75,3 +75,17 @@
   - Takeaway for the design: with an 8B local model, let deterministic tools do the classification (kNN/rules) and
     use the LLM for retrieval, explanation and drafting tickets; gate answers on evidence; measure the agent
     against its own tools, not just against nothing.
+
+## Tool design iterations, same model, same 31 questions (2026-12-05)
+| tools | pass@1 | pass^3 | notes |
+|---|---|---|---|
+| v1: `kpi` returns all 5 rates per group | 87.1% | 77.4% | 4 misses: differences and rate×count |
+| v2: + all 5 counts per row, + `compare` | 80.6%* | 77.4% | fixed the arithmetic, **broke 4 argmax questions** |
+| v3: `kpi(metric=...)` → one rate + count, sorted; `compare` | **96.8%** | **93.5%** | 1 greedy miss |
+\* re-graded: the grader now accepts direction words ("decreased by 4.5 pp" = −4.5). v1 is unchanged by the
+re-grade (87.1%); v2 was 77.4% before it. pass^3 is from the original grading (sampled answers not stored).
+- v2's regression was not truncation (the MCP response was 1,165 chars). With 11 numbers per row the model misread
+  rows (v3's 8.0% drop, the highest, called "lowest") and once filtered to fruit for an overall question.
+- v3's remaining miss: "lowest drop rate" with output sorted highest-first; it took the wrong end of the list.
+- **Takeaway: for a local 8B model, output shape is part of the tool's interface.** Narrow, sorted answers to the
+  question asked beat complete tables; compute (differences, counts) belongs in tools.

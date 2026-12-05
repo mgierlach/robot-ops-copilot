@@ -41,7 +41,7 @@ def list_versions(s: Store) -> list[dict]:
 
 
 def kpi(s: Store, version: str | None = None, category: str | None = None, operator: str | None = None,
-        group_by: str | None = None) -> list[dict]:
+        group_by: str | None = None, metric: str | None = None) -> list[dict]:
     """Outcome rates (success, crushed, dropped, timeout, not_grasped) with episode counts.
     Filter by version / category / operator; group_by one of: version, category, operator, day."""
     where, params = [], []
@@ -57,9 +57,27 @@ def kpi(s: Store, version: str | None = None, category: str | None = None, opera
     for key, g in groups:
         key = key if isinstance(key, tuple) else (key,)
         row = dict(zip(keys, key, strict=True), episodes=len(g))
-        row.update({f"{o}_rate": round(float((g.outcome == o).mean()), 4) for o in OUTCOMES})
+        if metric in OUTCOMES:      # narrow output: one metric, with its count (small models misread wide rows)
+            row.update({f"{metric}_rate": round(float((g.outcome == metric).mean()), 4),
+                        f"{metric}_count": int((g.outcome == metric).sum())})
+        else:
+            row.update({f"{o}_rate": round(float((g.outcome == o).mean()), 4) for o in OUTCOMES})
         out.append(row)
+    if metric in OUTCOMES and len(out) > 1:
+        out.sort(key=lambda r: -r[f"{metric}_rate"])
     return out
+
+
+def compare(s: Store, metric: str, a: str, b: str, category: str | None = None) -> dict:
+    """Change of an outcome rate from version a to version b, in percentage points (b - a), plus both rates."""
+    if metric not in OUTCOMES:
+        return {"error": f"metric must be one of {OUTCOMES}"}
+    ra, rb = kpi(s, version=a, category=category), kpi(s, version=b, category=category)
+    if not ra or not rb:
+        return {"error": "no episodes for one of the versions"}
+    pa, pb = 100 * ra[0][f"{metric}_rate"], 100 * rb[0][f"{metric}_rate"]
+    return {"metric": metric, "category": category, f"{a}_rate_pct": round(pa, 2), f"{b}_rate_pct": round(pb, 2),
+            "change_pp": round(pb - pa, 2), "direction": "increase" if pb > pa else "decrease" if pb < pa else "same"}
 
 
 def query_episodes(s: Store, version: str | None = None, category: str | None = None, outcome: str | None = None,

@@ -1,0 +1,32 @@
+{"qid": "succ_v1", "pass1": true, "passk": true, "greedy_answer": "The overall success rate of policy version v1 is 81.2%."}
+{"qid": "succ_v2", "pass1": true, "passk": true, "greedy_answer": "The overall success rate of policy version v2 is 76.3%."}
+{"qid": "succ_v3", "pass1": true, "passk": true, "greedy_answer": "The overall success rate of policy version v3 is 61.8%."}
+{"qid": "succ_v4", "pass1": true, "passk": true, "greedy_answer": "The overall success rate of policy version v4 is 80.2%."}
+{"qid": "crush_v1_egg_carton", "pass1": true, "passk": true, "greedy_answer": "The crush rate of v1 on egg cartons is 20.1%."}
+{"qid": "crush_v2_crisps_bag", "pass1": true, "passk": true, "greedy_answer": "The crush rate of v2 on crisps bags is 20.2%."}
+{"qid": "crush_v4_egg_carton", "pass1": true, "passk": true, "greedy_answer": "The crush rate of v4 on egg cartons is 12.98%."}
+{"qid": "crush_v3_fruit", "pass1": true, "passk": true, "greedy_answer": "The crush rate of v3 on fruit is 5.9%."}
+{"qid": "max_crushed", "pass1": false, "passk": false, "greedy_answer": "Policy version v4 has the highest overall crush rate of 11.2%."}
+{"qid": "min_crushed", "pass1": true, "passk": false, "greedy_answer": "v3 has the lowest overall crush rate at 7.9%."}
+{"qid": "max_dropped", "pass1": true, "passk": true, "greedy_answer": "v3 has the highest overall drop rate at 8.0%."}
+{"qid": "min_dropped", "pass1": false, "passk": false, "greedy_answer": "v3 has the lowest overall drop rate at 8.0%."}
+{"qid": "max_success", "pass1": false, "passk": false, "greedy_answer": "v4 has the highest overall success rate at 80.2%."}
+{"qid": "min_success", "pass1": true, "passk": true, "greedy_answer": "v3 has the lowest overall success rate at 61.8%."}
+{"qid": "best_egg_carton", "pass1": true, "passk": true, "greedy_answer": "v4 has the highest success rate on egg cartons at 81.8%."}
+{"qid": "best_crisps_bag", "pass1": false, "passk": false, "greedy_answer": "Policy version v4 has the highest success rate on crisps bags with 62.0%."}
+{"qid": "best_fruit", "pass1": true, "passk": true, "greedy_answer": "Policy version v4 has the highest success rate on fruit with 83.1%."}
+{"qid": "v1_worst_cat", "pass1": true, "passk": true, "greedy_answer": "Under v1, the egg_carton category has the highest crush rate at 20.1%."}
+{"qid": "delta_dropped_v2_v3", "pass1": true, "passk": true, "greedy_answer": "The drop rate increased by 5.7 percentage points from v2 to v3."}
+{"qid": "delta_crushed_v1_v4", "pass1": false, "passk": false, "greedy_answer": "The crush rate decreased by 4.5 percentage points from v1 to v4."}
+{"qid": "delta_success_v3_v4", "pass1": true, "passk": true, "greedy_answer": "The overall success rate increased by 18.4 percentage points from v3 to v4."}
+{"qid": "count_v1_dropped_None", "pass1": true, "passk": true, "greedy_answer": "12 v1 episodes ended dropped."}
+{"qid": "count_v4_crushed_egg_carton", "pass1": true, "passk": true, "greedy_answer": "37 v4 episodes on egg cartons ended crushed."}
+{"qid": "count_v2_not_grasped_None", "pass1": false, "passk": true, "greedy_answer": null}
+{"qid": "dur_0", "pass1": true, "passk": true, "greedy_answer": "The mean episode duration in sync mode is 7.93 seconds, and in async mode it is 7.323 seconds. The difference is 0.607 seconds."}
+{"qid": "dur_100", "pass1": true, "passk": true, "greedy_answer": "The mean episode in sync mode is 2.415 seconds longer than in async mode."}
+{"qid": "age_async_300", "pass1": true, "passk": true, "greedy_answer": "The mean p50 action age in async mode at 300 ms injected latency is 494.9 ms."}
+{"qid": "op_worst", "pass1": true, "passk": true, "greedy_answer": "op-C has the lowest success rate at 45.3%."}
+{"qid": "op_crush", "pass1": false, "passk": false, "greedy_answer": "op-A has the highest crush rate at 47.2%."}
+{"qid": "succ_op-A", "pass1": true, "passk": true, "greedy_answer": "The success rate of operator op-A's demonstrations is 66.7%."}
+{"qid": "succ_op-C", "pass1": true, "passk": true, "greedy_answer": "The success rate of operator op-C's demonstrations is 45.3%."}
+QA: pass@1 0.774  pass^3 0.774  n=31

@@ -58,3 +58,14 @@ def test_grader():
 def test_questions_build(store):
     qs = questions(store)
     assert len(qs) >= 25 and len({q.qid for q in qs}) == len(qs)
+
+
+def test_grader_direction_words():
+    assert grade(Q("d", "", "number", -4.5), "The crush rate decreased by 4.5 percentage points.")
+    assert not grade(Q("d", "", "number", 4.5), "It decreased by 7.1 points.")
+
+
+def test_kpi_metric_sorted(store):
+    rows = T.kpi(store, group_by="version", metric="crushed")
+    assert set(rows[0]) == {"version", "episodes", "crushed_rate", "crushed_count"}
+    assert rows == sorted(rows, key=lambda r: -r["crushed_rate"])

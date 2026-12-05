@@ -26,11 +26,19 @@ def list_versions() -> list[dict]:
 
 @mcp.tool()
 def kpi(version: str | None = None, category: str | None = None, operator: str | None = None,
-        group_by: str | None = None) -> list[dict]:
-    """Outcome rates (success/crushed/dropped/timeout/not_grasped) and episode counts. Optional filters: version
-    (v1..v4), category (egg_carton, crisps_bag, fruit), operator (op-A, op-B, op-C). group_by: version | category |
-    operator | day."""
-    return T.kpi(store, version, category, operator, group_by)
+        group_by: str | None = None, metric: str | None = None) -> list[dict]:
+    """Outcome rates and episode counts. Optional filters: version (v1..v4), category (egg_carton, crisps_bag, fruit),
+    operator (op-A, op-B, op-C). group_by: version | category | operator | day. metric (success | crushed | dropped |
+    timeout | not_grasped): return only that outcome's rate and count, sorted highest first — use it for 'which is
+    highest/lowest' and 'how many' questions."""
+    return T.kpi(store, version, category, operator, group_by, metric)
+
+
+@mcp.tool()
+def compare(metric: str, a: str, b: str, category: str | None = None) -> dict:
+    """Change in an outcome rate (success, crushed, dropped, timeout, not_grasped) from version a to version b, in
+    percentage points (b - a), with both rates. Use this for any 'how much did X change' question."""
+    return T.compare(store, metric, a, b, category)
 
 
 @mcp.tool()

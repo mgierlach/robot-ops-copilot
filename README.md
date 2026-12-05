@@ -21,15 +21,15 @@ outcome label), `rule_triage`, `similar_failures` (kNN over trace features, leav
 ## Results (Qwen3-8B-4bit, local, thinking off)
 | eval | result |
 |---|---|
-| Ops QA, 31 questions with programmatic gold | pass@1 **87.1%**, pass^3 **77.4%** |
-| — single-lookup questions | 27/27 |
-| — multi-number questions (differences, rate × count) | 0/4 |
+| Ops QA, 31 questions, tools v1 (full rate tables) | pass@1 87.1%, pass^3 77.4% |
+| Ops QA, tools v2 (+ counts in every row, + `compare`) | pass@1 80.6%, pass^3 77.4% |
+| Ops QA, tools v3 (`kpi(metric=…)` narrow + sorted, `compare`) | pass@1 **96.8%**, pass^3 **93.5%** |
 | Triage, 71 held-out teleop episodes: rules | 73.2% |
 | Triage: kNN majority vote | **87.3%** |
 | Triage: agent with all trace tools | 73.2% (always deferred to `rule_triage`) |
 | Triage: agent without rule tool, no evidence gate | 42.3% (fabricated "12.5 N" evidence, no tool calls) |
 | Triage: agent without rule tool, evidence gate | 64.8% |
 
-What this says: the local model is a reliable *reader* of tools and an unreliable *calculator and aggregator*.
-Next steps are tools (counts in `kpi`, a `compare` tool) and keeping classification deterministic, with the LLM
-explaining and drafting. Details in `DECISIONS.md`.
+What this says: the local model is a reliable *reader* of narrow tool output and an unreliable *calculator and
+aggregator*. Putting compute in tools and returning narrow, sorted answers took QA from 87% to 97%; widening rows
+alone made it worse. Classification stays deterministic, with the LLM retrieving, explaining and drafting.

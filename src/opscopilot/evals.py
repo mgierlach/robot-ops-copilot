@@ -101,6 +101,8 @@ def grade(q: Q, answer: str | None) -> bool:
         named = {c for c in q.candidates if re.search(rf"\b{re.escape(c)}\b", answer)}
         return named == {q.gold}
     nums = [float(x) for x in _NUM.findall(answer.replace(",", ""))]
+    if re.search(r"\b(decrease|decreased|dropped by|fell|fall|lower by|reduction)\b", answer.lower()):
+        nums += [-abs(x) for x in nums]        # "decreased by 4.5 pp" is the signed change -4.5
     g = float(q.gold)
     if q.unit == "count":
         return any(abs(x - g) < 0.5 for x in nums)

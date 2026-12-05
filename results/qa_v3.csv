@@ -1,0 +1,32 @@
+qid,question,gold,greedy_answer,pass1,passk,sampled_correct,tool_calls,seconds
+succ_v1,What is the overall success rate of policy version v1?,81.17,The overall success rate of policy version v1 is 81.2%.,True,True,3,1,3.071453094482422
+succ_v2,What is the overall success rate of policy version v2?,76.33,The overall success rate of policy version v2 is 76.3%.,True,True,3,1,3.1940221786499023
+succ_v3,What is the overall success rate of policy version v3?,61.78,The overall success rate of policy version v3 is 61.8%.,True,True,3,1,3.0946807861328125
+succ_v4,What is the overall success rate of policy version v4?,80.22,The overall success rate of policy version v4 is 80.2%.,True,True,3,1,2.7607998847961426
+crush_v1_egg_carton,What is the crush rate of v1 on egg cartons?,20.1,The crush rate of v1 on egg cartons is 20.1%.,True,True,3,1,3.043973207473755
+crush_v2_crisps_bag,What is the crush rate of v2 on crisps bags?,20.19,The crush rate of v2 on crisps bags is 20.2%.,True,True,3,1,3.0018999576568604
+crush_v4_egg_carton,What is the crush rate of v4 on egg cartons?,12.98,The crush rate of v4 on egg cartons is 12.98%.,True,True,3,1,2.971902847290039
+crush_v3_fruit,What is the crush rate of v3 on fruit?,5.94,The crush rate of v3 on fruit is 5.9%.,True,True,3,1,2.818682909011841
+max_crushed,Which policy version has the highest overall crush rate?,v2,v2 has the highest overall crush rate at 20.0%.,True,True,3,1,2.8557450771331787
+min_crushed,Which policy version has the lowest overall crush rate?,v3,v3 has the lowest overall crush rate at 7.9%.,True,True,3,1,2.807896137237549
+max_dropped,Which policy version has the highest overall drop rate?,v3,v3 has the highest overall drop rate at 8.0%.,True,True,3,1,2.8480019569396973
+min_dropped,Which policy version has the lowest overall drop rate?,v1,v4 has the lowest overall drop rate at 5.1%.,False,False,0,1,2.7545571327209473
+max_success,Which policy version has the highest overall success rate?,v1,v1 has the highest overall success rate at 81.2%.,True,True,3,1,2.8058290481567383
+min_success,Which policy version has the lowest overall success rate?,v3,v3 has the lowest overall success rate at 61.8%.,True,True,3,1,2.754223108291626
+best_egg_carton,Which policy version is best (highest success rate) on egg cartons?,v4,v4 is the best policy version for egg cartons with a success rate of 81.8%.,True,False,2,1,3.202418804168701
+best_crisps_bag,Which policy version is best (highest success rate) on crisps bags?,v1,v1 is the best policy version for crisps bags with a success rate of 80.3%.,True,True,3,1,3.214205026626587
+best_fruit,Which policy version is best (highest success rate) on fruit?,v4,v4 is the best policy version for fruit with a success rate of 86.5%.,True,True,3,1,3.0549349784851074
+v1_worst_cat,"Under v1, which item category has the highest crush rate?",egg_carton,"Under v1, the egg_carton category has the highest crush rate at 20.1%.",True,True,3,3,6.831754922866821
+delta_dropped_v2_v3,By how many percentage points did the overall drop rate change from v2 to v3? Give the signed change.,5.67,The drop rate increased by 5.67 percentage points from v2 to v3.,True,True,3,1,2.9678657054901123
+delta_crushed_v1_v4,By how many percentage points did the overall crush rate change from v1 to v4? Give the signed change.,-4.500000000000002,The crush rate decreased by 4.5 percentage points from v1 to v4.,True,True,3,1,2.964334726333618
+delta_success_v3_v4,By how many percentage points did the overall success rate change from v3 to v4? Give the signed change.,18.439999999999998,The overall success rate increased by 18.4 percentage points from v3 to v4.,True,True,3,1,3.1040990352630615
+count_v1_dropped_None,How many v1 episodes ended dropped?,12,12 episodes of v1 ended with 'dropped'.,True,True,3,1,2.556075096130371
+count_v4_crushed_egg_carton,How many v4 episodes on egg cartons ended crushed?,37,37 v4 episodes on egg cartons ended crushed.,True,True,3,1,2.8368711471557617
+count_v2_not_grasped_None,How many v2 episodes ended not grasped?,3,3 episodes of v2 ended not grasped.,True,True,3,2,4.277516841888428
+dur_0,"In the serving latency study at 0 ms injected latency, how much longer (in seconds) is the mean episode in sync mode than in async mode?",0.6069999999999993,"The mean episode duration in sync mode is 7.93 seconds, and in async mode it is 7.323 seconds. The difference is 0.607 seconds.",True,True,3,2,5.14372992515564
+dur_100,"In the serving latency study at 100 ms injected latency, how much longer (in seconds) is the mean episode in sync mode than in async mode?",2.414999999999999,"The mean episode duration in sync mode is 9.738 seconds, and in async mode it is 7.323 seconds. The difference is 2.415 seconds.",True,True,3,2,5.45601487159729
+age_async_300,"In the serving latency study, what is the mean p50 action age in async mode at 300 ms injected latency (ms)?",494.942,The mean p50 action age in async mode at 300 ms injected latency is 494.9 ms.,True,True,3,1,3.326831817626953
+op_worst,Which teleoperator's demonstrations have the lowest success rate?,op-C,op-C has the lowest success rate at 45.3%.,True,True,3,1,2.6933910846710205
+op_crush,Which teleoperator has the highest crush rate?,op-C,op-C has the highest crush rate at 44.0%.,True,True,3,1,2.7088217735290527
+succ_op-A,What is the success rate of operator op-A's demonstrations?,66.67,The success rate of operator op-A's demonstrations is 66.7%.,True,True,3,1,2.875624179840088
+succ_op-C,What is the success rate of operator op-C's demonstrations?,45.33,The success rate of operator op-C's demonstrations is 45.3%.,True,True,3,1,2.8988311290740967
