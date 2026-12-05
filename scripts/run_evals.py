@@ -34,6 +34,8 @@ async def main():
     ap.add_argument("--k", type=int, default=3)
     ap.add_argument("--triage_n", type=int, default=120)
     ap.add_argument("--skip_qa", action="store_true")
+    ap.add_argument("--no_rule_tool", action="store_true", help="ablation: agent gets only raw trace + kNN tools")
+    ap.add_argument("--tag", default="")
     a = ap.parse_args()
     out = Path(a.out); out.mkdir(exist_ok=True)
     s = Store()
@@ -56,9 +58,11 @@ async def main():
         items = triage_items(s)
         fails = [i for i in items if i["outcome"] != "success"]
         succ = [i for i in items if i["outcome"] == "success"]
-        sample = (pd.DataFrame(fails).groupby("outcome", group_keys=False)
-                  .apply(lambda g: g.sample(min(len(g), a.triage_n // 4), random_state=0)).to_dict("records")
-                  + pd.DataFrame(succ).sample(min(len(succ), a.triage_n // 5), random_state=0).to_dict("records"))
+        fdf = pd.DataFrame(fails)        # stratified: up to triage_n/4 per failure type, plus triage_n/5 successes
+        sample = [r for o in sorted(fdf.outcome.unique())
+                  for r in fdf[fdf.outcome == o].sample(min((fdf.outcome == o).sum(), a.triage_n // 4),
+                                                        random_state=0).to_dict("records")]
+        sample += pd.DataFrame(succ).sample(min(len(succ), a.triage_n // 5), random_state=0).to_dict("records")
         trows = []
         for it in sample:
             eid = it["episode_id"]
@@ -67,12 +71,13 @@ async def main():
             knn = collections.Counter(x["outcome"] for x in nn).most_common(1)[0][0]
             t = await run_agent(f"Triage episode {eid}: did it succeed, or fail by crushed, dropped, timeout or "
                                 "not_grasped? Use the trace tools. Answer with the label first, then one sentence of "
-                                "evidence.", llm, sess, allowed=TRIAGE_TOOLS)
+                                "evidence.", llm, sess,
+                                allowed=TRIAGE_TOOLS - {"rule_triage"} if a.no_rule_tool else TRIAGE_TOOLS)
             trows.append(dict(episode_id=eid, operator=it["operator"], category=it["category"], truth=it["outcome"],
                               rule=rule, knn=knn, agent=first_label(t.answer), agent_answer=t.answer,
                               agent_tools=[st.get("tool") for st in t.steps]))
             print(json.dumps({k: trows[-1][k] for k in ("episode_id", "truth", "rule", "knn", "agent")}), flush=True)
-        tri = pd.DataFrame(trows); tri.to_csv(out / "triage.csv", index=False)
+        tri = pd.DataFrame(trows); tri.to_csv(out / f"triage{a.tag}.csv", index=False)
         for m in ("rule", "knn", "agent"):
             print(f"triage {m}: accuracy {(tri[m] == tri.truth).mean():.3f}", flush=True)
 

@@ -83,7 +83,10 @@ class LocalLLM:
 
 
 async def run_agent(question: str, llm: LocalLLM, session: ClientSession, temperature: float = 0.0,
-                    max_steps: int = 8, obs_chars: int = 2500, allowed: set[str] | None = None) -> Trace:
+                    max_steps: int = 8, obs_chars: int = 2500, allowed: set[str] | None = None,
+                    min_tool_calls: int = 1) -> Trace:
+    """min_tool_calls: evidence gate. An answer given before any tool call is refused and the model is told to
+    call a tool (a local 8B model otherwise invents plausible numbers; see DECISIONS)."""
     tools = [t for t in (await session.list_tools()).tools if allowed is None or t.name in allowed]
     tool_txt = "\n".join(_describe(t) for t in tools)
     names = {t.name for t in tools}
@@ -98,6 +101,11 @@ async def run_agent(question: str, llm: LocalLLM, session: ClientSession, temper
             tr.steps.append({"error": "no json", "raw": out[:200]})
             continue
         if "answer" in act:
+            if sum("tool" in st for st in tr.steps) < min_tool_calls:
+                tr.steps.append({"gate": "answer refused: no tool called yet"})
+                msgs.append({"role": "user", "content": "Refused: you have not called any tool, so that answer has "
+                             "no evidence. Call a tool first."})
+                continue
             tr.answer = str(act["answer"])
             break
         name, args = act.get("tool"), act.get("args") or {}
