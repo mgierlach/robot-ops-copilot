@@ -4,3 +4,7 @@ data/
 runs/
 .pytest_cache/
 .ruff_cache/
+
+# run logs can contain absolute local paths; keep curated results_*.log only
+results_run*.log
+*.err
