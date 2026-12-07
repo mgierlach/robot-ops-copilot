@@ -1,5 +1,7 @@
 # robot-ops-copilot
 
+> **In plain words.** Once robots are deployed, someone has to answer "which version breaks the most eggs?" and "why did this run fail?". This is an AI assistant, running entirely on a laptop, that answers such questions from the fleet's logs and drafts fix-up tickets for a human to approve. It is measured against simple baselines, so it's clear where it helps and where it doesn't.
+
 An MCP server over a robot fleet's operations data plus a **local** LLM agent (Qwen3-8B 4-bit on MLX) that answers
 ops questions, triages failed episodes from sensor traces and drafts curation tickets for human approval.
 Built on the results of the rest of this portfolio (see `DECISIONS.md` for how the deployment log is framed).
@@ -33,3 +35,6 @@ outcome label), `rule_triage`, `similar_failures` (kNN over trace features, leav
 What this says: the local model is a reliable *reader* of narrow tool output and an unreliable *calculator and
 aggregator*. Putting compute in tools and returning narrow, sorted answers took QA from 87% to 97%; widening rows
 alone made it worse. Classification stays deterministic, with the LLM retrieving, explaining and drafting.
+
+## License
+MIT (see `LICENSE`).
